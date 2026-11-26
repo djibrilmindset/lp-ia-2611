@@ -1,0 +1,140 @@
+/* ============================================================================================
+   PALETTE V2.1 — « MARRON ET ARGENTÉ D'ABORD » (02/11/2026, ordre owner, trois fois : « trop, trop, trop de
+   violet », « beaucoup plus de marron, pas assez d'argenté qui ressort », « regarde la voiture : la qualité
+   de la couleur »). Source : state/ROYAUME-HERMES/REFONTE-V2/DIRECTION-ARTISTIQUE-V2.1.md §1 bis.3, pastilles
+   de SA photo-palette : MARRON #6B4F3B · ARGENTÉ #C0C0C0 · VIOLET LAVANDE #D8B4FE.
+
+   PORTÉE : l'app PRIVÉE seulement (`html:has([data-main])`, le <main> de la coquille). La landing publique
+   garde ses jetons tant que sa propre refonte (M3) n'est pas faite.
+
+   LA RÈGLE : le marron est un MÉTAL (faces éclairées --brun-5/--brun-6, socles, volumes), l'argent est la
+   MATIÈRE qu'on voit en premier (chiffres, titres, filets, boutons), la lavande est de la LUMIÈRE rare
+   (liseré néon, anneau d'XP, « +XP », un mot) : jamais une surface, jamais un fond, jamais un aplat.
+   Les noms historiques (--violet, --rose, --palier-lavande-*) sont REMAPPÉS ici sur l'argent et la nacre :
+   les ~170 écrans qui les lisent basculent d'un coup, sans retoucher un fichier par écran.
+   ============================================================================================ */
+html:has([data-main]) {
+  /* ── MARRON : 7 paliers (0-4 fonds et surfaces, 5-6 les faces ÉCLAIRÉES qu'on voit à la mesure) ── */
+  --brun-0: #1A100E;
+  --brun-1: #2A1A17;
+  --brun-2: #3F2624;
+  --brun-3: #593C39;
+  --brun-4: #6B4F3B;   /* LE MARRON DE SA PHOTO */
+  --brun-5: #8A6448;
+  --brun-6: #A57C5C;
+  --brun-rouge: #714C4C;
+  --bronze: #946663;
+  --cuivre: #B07A5A;
+  --caramel: #C3978F;
+  /* ── ARGENTÉ ── */
+  --argent-0: #8F9299;
+  --argent-1: #C0C0C0;   /* L'ARGENTÉ DE SA PHOTO */
+  --argent-2: #DCDCDC;
+  --argent-3: #EEEEEE;
+  --argent-4: #F6F6F6;
+  --argent-mi: #C9C9C9;
+  --nacre: #E8D9D2;
+  --encre-2: #CBBFB6;
+  /* ── RÔLES D'ENCRE (12/11) : texte et icônes (scène sombre ou clair) ; ici valeurs marron exactes, aucune ligne ne change sous marron ── */
+  --encre-scene: var(--argent-3);
+  --encre-scene-douce: var(--argent-1);
+  --encre-scene-moyenne: var(--argent-2);
+  --encre-scene-vive: var(--argent-4);
+  --encre-scene-discrete: var(--argent-0);
+  --encre-sur-clair: var(--brun-0);
+  --encre-sur-clair-moyenne: var(--brun-1);
+  --encre-sur-clair-douce: var(--brun-3);
+  --encre-scene-nacre: var(--nacre);
+  --chrome: linear-gradient(135deg, var(--argent-3) 0%, var(--argent-2) 40%, var(--argent-mi) 72%, var(--argent-3) 100%);
+  --chrome-vertical: linear-gradient(180deg, var(--argent-4) 0%, var(--argent-2) 35%, var(--argent-0) 52%, var(--argent-3) 64%, var(--argent-1) 100%);
+  --filet: linear-gradient(90deg, transparent 0%, var(--argent-2) 30%, var(--argent-4) 50%, var(--argent-2) 70%, transparent 100%);
+  --lisere-haut: inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  --bronze-laque: linear-gradient(160deg, var(--brun-5) 0%, var(--brun-4) 55%, var(--brun-3) 100%);   /* le texte nacre y tient ≥ 3,9:1 en haut, ≥ 7:1 en bas */
+  /* ── LAVANDE : la LUMIÈRE rare ── */
+  --lavande: #D8B4FE;   /* LA LAVANDE DE SA PHOTO */
+  --lavande-2: #B79CF7;
+  --lavande-halo: rgba(216, 180, 254, 0.22);
+  --lavande-encre: #CFBDF9;
+  /* ── ÉCLAIRAGE DU MONDE ── */
+  --lumiere-cuivre: radial-gradient(1200px 700px at 85% -10%, rgba(176, 122, 90, 0.30), transparent 60%);
+  --lumiere-nacre: radial-gradient(900px 520px at -10% 110%, rgba(195, 151, 143, 0.20), transparent 60%);
+
+  /* ── REMAPPAGE DES NOMS HISTORIQUES (compatibilité : les écrans ne changent pas une ligne) ── */
+  --bg: var(--brun-1);
+  --bg-2: var(--brun-2);
+  --contour-commande: color-mix(in srgb, var(--argent-1) 58%, transparent);
+  --bg-3: var(--brun-3);
+  --prune: var(--brun-3);
+  --blush: var(--nacre);
+  --violet: var(--argent-1);                         /* l'ancien accent lavande devient l'argent */
+  --violet-soft: rgba(192, 192, 192, 0.14);
+  --rose: var(--nacre);                              /* l'ancien « gain » lavande devient la nacre */
+  --rose-soft: rgba(232, 217, 210, 0.12);
+  --rose-clair: var(--argent-3);
+  --rose-pale: rgba(192, 192, 192, 0.14);
+  --rose-strong: var(--argent-2);
+  --encre-violet: var(--argent-2);
+  --card-violet: rgba(165, 124, 92, 0.12);
+  --card-violet-ligne: rgba(165, 124, 92, 0.24);
+  --palier-lavande-1: color-mix(in srgb, var(--brun-5) 45%, var(--bg));
+  --palier-lavande-2: var(--brun-5);
+  --palier-lavande-3: var(--argent-1);
+  --palier-lavande-4: var(--argent-3);
+  --gradient-marque: linear-gradient(135deg, var(--brun-6), var(--argent-2));
+  --gradient-marque-cta: linear-gradient(135deg, var(--brun-4), var(--brun-5));   /* fond SOUS TEXTE BLANC : 5,3 à 7,5:1 (relecture Opus) */
+  --gradient-iris: linear-gradient(120deg, var(--brun-5) 0%, var(--argent-1) 55%, var(--argent-3) 100%);
+  --gradient-neon: linear-gradient(90deg, var(--cuivre) 0%, var(--argent-2) 60%, var(--lavande) 100%);
+}
+
+/* ── SURFACES COMMUNES EN V2.1 : la carte globale perd sa lueur lavande, l'écrin du logo son halo rose ── */
+html:has([data-main]) .card {
+  background:
+    linear-gradient(150deg, rgba(246, 246, 246, 0.09) 0%, rgba(246, 246, 246, 0.03) 38%, rgba(176, 122, 90, 0.06) 100%),
+    color-mix(in srgb, var(--brun-2) 80%, transparent);
+  box-shadow: var(--shadow-card), inset 0 1px 0 rgba(246, 246, 246, 0.14), inset 0 -18px 30px -26px rgba(176, 122, 90, 0.4);
+}
+html:has([data-main]) .ecrin-marque {
+  background: radial-gradient(circle at 50% 40%, rgba(176, 122, 90, 0.28), transparent 70%), var(--brun-2);
+  box-shadow: inset 0 1px 0 rgba(246, 246, 246, 0.3), 0 0 0 1px rgba(192, 192, 192, 0.35), 0 0 18px rgba(176, 122, 90, 0.35);
+}
+html:has([data-main]) .ecrin-fleur { display: block; width: 38px; height: auto; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55)); animation: vl-fleur-ouvre 900ms var(--ease-ressort) both; }
+@media (prefers-reduced-motion: reduce) { html:has([data-main]) .ecrin-fleur { animation: none; } }
+
+/* ── LA SCÈNE V2.1 (§1 bis.4) : la soie bronze laquée se VOIT (elle porte le marron qu'on mesure), le voile
+   de lecture se resserre au centre au lieu d'éteindre tout l'écran. Mesuré : à .55 + voile 62 %, la part
+   claire tombait à 5 % (P6 exige 9). ── */
+html:has([data-main]) .ru-fond-soie { opacity: 0.9; }
+html:has([data-main]) .ru-fond-tech::after {
+  background: linear-gradient(180deg, rgba(26, 16, 14, 0.10) 0%, rgba(26, 16, 14, 0.18) 55%, rgba(26, 16, 14, 0.42) 100%);
+}
+html:has([data-main]) .ru-fond-vignette {
+  background: radial-gradient(60% 55% at 50% 46%, rgba(26, 16, 14, 0.30) 0%, rgba(26, 16, 14, 0.10) 60%, transparent 100%);
+}
+html:has([data-main]) .ru-fond-aurore-1 { background: radial-gradient(62% 52% at 18% 12%, rgba(176, 122, 90, 0.18) 0%, transparent 70%); }
+html:has([data-main]) .ru-fond-aurore-2 { background: radial-gradient(56% 50% at 88% 8%, rgba(232, 217, 210, 0.10) 0%, transparent 70%); }
+
+/* ── RELECTURE OPUS (02/11) ──
+   ① la scène bronze ne s'applique qu'à la coquille privée : /signer, /acces, /c, /reserver, /rejoindre, /landing
+      et /login gardent leur image (soie.webp inchangée) ;
+   ② le focus clavier reste visible sur les surfaces claires (anneau argent sur verre argenté = 1,03:1) ;
+   ③ les surfaces « accent sous texte blanc » repassent sur le marron de sa photo (#6B4F3B : 7,3:1). */
+html:has([data-main]) .ru-fond-soie { background-image: url("/brand/ru3d/soie-v21.webp"); }
+@media (max-aspect-ratio: 4/5) {
+  html:has([data-main]) .ru-fond-soie { background-image: url("/brand/ru3d/soie-v21-portrait.webp"); }
+}
+/* L'anneau brun ne vaut QUE dans la carte claire (il s'y pose à l'intérieur) ; ailleurs, décalé vers
+   l'extérieur, il tomberait sur le fond sombre (1,1:1) : les autres surfaces gardent l'anneau argent. */
+html:has([data-main]) .cop-mission :focus-visible { outline: 2px solid var(--brun-0); outline-offset: 3px; }
+html:has([data-main]) .surface-violet-aa,
+html:has([data-main]) .bg-violet.text-white { background-color: var(--brun-4); }
+
+html:has([data-main]) .booking-modal.card {
+  --muted: var(--encre-2);
+}
+html:has([data-main]) .booking-modal.card .text-danger {
+  color: color-mix(in srgb, var(--danger) 75%, var(--ink));
+}
+
+html:has([data-main]) [data-surface-lecture="privee"]:not(:is(.zone-claire, .mat-n1-craie, .mat-n1-nacre, .mat-n1-pastel, a, button, label, [role="button"], [data-levee], .pf-scene, .booking-modal, .gal-carte, .vq-membre, .ag-cadre, [data-vt="ru-barre"], [data-vt="ru-barre-bas"])):not(:is(.zone-claire, .mat-n1-craie, .mat-n1-nacre, .mat-n1-pastel, a, button, label, [role="button"], [data-levee], .pf-scene, .booking-modal, .gal-carte, .vq-membre, .ag-cadre, [data-vt="ru-barre"], [data-vt="ru-barre-bas"]) *) {
+  background-color: var(--brun-1);
+}

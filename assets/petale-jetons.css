@@ -1,0 +1,18 @@
+/* Adaptation candidate des petites références owner, pas un nuancier maître certifié. */
+html[data-palette="petale"]:has([data-main]),
+[data-apercu-palette="petale"] {
+  --petale-fond: #D2CFCC;
+  --petale-carte: #E9E6E4;
+  --petale-reflet: #DFC5C4;
+  --petale-encre: #352F30;
+  --petale-mauve: #7C5562;
+  --petale-brun: #814935;
+  --petale-secondaire: color-mix(in srgb, var(--petale-encre) 82%, var(--petale-fond));
+  --petale-accent-encre: color-mix(in srgb, var(--petale-mauve) 72%, var(--petale-encre));
+  --petale-surface-haute: color-mix(in srgb, var(--petale-carte) 78%, var(--petale-fond));
+  --petale-bord: color-mix(in srgb, var(--petale-encre) 24%, var(--petale-carte));
+  --petale-bord-fort: color-mix(in srgb, var(--petale-encre) 40%, var(--petale-carte));
+  --petale-lumiere: color-mix(in srgb, var(--petale-carte) 76%, transparent);
+  --petale-ombre: color-mix(in srgb, var(--petale-encre) 14%, transparent);
+  --petale-soie-opacite: 0.08;
+}
