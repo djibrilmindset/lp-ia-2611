@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Landing en attente de validation</title>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <style>
+    @font-face{font-family:Bricolage;src:url("assets/bricolage.woff2") format("woff2");font-display:swap;font-weight:400 800}
+    *{box-sizing:border-box}
+    html{background:var(--bg);color:var(--fg);scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;font-family:var(--font-body);font-size:16px;line-height:1.6;background:var(--bg);color:var(--fg)}
+    body::after{content:"";position:fixed;inset:0;z-index:3;pointer-events:none;opacity:var(--da3-grain-opacite);background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E")}
+    main{width:min(100% - 40px,760px);margin:0 auto;padding:clamp(56px,12vh,140px) 0 80px}
+    .mark{width:44px;height:44px;margin-bottom:38px;border:1px solid var(--border);border-radius:50%;display:grid;place-items:center;color:var(--accent);font-size:20px}
+    h1{max-width:13ch;margin:0 0 22px;font-family:var(--font-display);font-size:clamp(38px,7vw,68px);font-weight:700;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+    p{max-width:62ch;margin:0;color:var(--muted);text-wrap:pretty}
+    .status{margin-top:36px;padding-top:24px;border-top:1px solid var(--border);display:grid;gap:12px}
+    .status strong{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+    .status p{font-size:15px}
+    footer{margin-top:56px;color:var(--muted);font-size:14px}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+    @media(max-width:480px){main{width:min(100% - 36px,760px);padding-top:64px}.mark{margin-bottom:30px}h1{font-size:clamp(36px,11vw,48px)}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">RU</div>
+    <h1>Cette page attend ses validations.</h1>
+    <p>La rédaction est bloquée par la porte obligatoire. Les témoignages de l’inventaire n’ont pas de droit de diffusion confirmé. Aucun contenu commercial ni témoignage n’est affiché ici.</p>
+    <section class="status" id="clic" aria-labelledby="etat-title">
+      <strong id="etat-title">État de l’intégration</strong>
+      <p>La page de conversion et son lecteur restent à intégrer après validation de la rédaction, des preuves et des droits de diffusion.</p>
+    </section>
+    <footer>Version d’atelier. Aucun hébergement ou déploiement effectué.</footer>
+  </main>
+</body>
+</html>

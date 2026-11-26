@@ -1,0 +1,454 @@
+/* =================================================────────────────────────────
+ * design-systems/reset-ultra/tokens.css
+ *
+ * Marque PROPRIÉTAIRE « Reset Ultra » — design system « ULTRA MAROON · LAVANDE · ARGENT » (DA v3).
+ * Direction artistique verrouillée par l'owner le 30/10/2026 [DA3] et fondée sur les jetons DA v3
+ * de la carte c1 (t_4c586e5f, commit afe1a99a2) ; le bronze est ajouté aux jetons sur ordre du
+ * programme [PRG l. 21]. Remplace la DA « Blanc Cosmique » (08/2026) : le plus récent gagne.
+ *
+ * Identité de marque en trois phrases :
+ *   1. Le MONDE est MARRON : le fond espresso `#140D0B` est permanent, les surfaces montent par
+ *      paliers de luminosité (`#1E1512`, `#281C18`, `#3A241E`) — jamais un dégradé entre deux teintes.
+ *   2. La LUMIÈRE est LAVANDE : `#B79CF7` est l'accent unique (CTA, focus, gain), un seul aplat
+ *      par écran, et l'encre posée dessus est toujours l'espresso `#17100E` (8,2:1 mesuré).
+ *   3. La MATIÈRE est ARGENT : `#F2EDE6` est l'encre de lecture, `#B5A79B` le corps secondaire,
+ *      `#CED2DB` le chrome — traitée en matière (chiffres en background-clip:text, filets, liserés).
+ *
+ * NOMENCLATURE — contrat OD v1 (packages/contracts/src/design-systems/token-schema.ts) :
+ *   Les propriétés du schéma partagé (--bg, --surface, --fg, --accent, --border, --elev-*,
+ *   --focus-ring, --motion-*, --container-*) sont déclarées TOUTES, avec leur nom exact, comme
+ *   dans design-systems/spotify/tokens.css. Aucun préfixe --od-* n'est utilisé.
+ *   Les valeurs propres à la marque sont des C-extensions préfixées `--ru-*` (palette brute DA v3,
+ *   bronze, poches de lecture, z-index, paliers de scroll). Un composant cross-marque NE DOIT PAS
+ *   référencer un --ru-*.
+ *   PRÉCÉDENT RESPECTÉ : le vendor fait pareil pour la marque `tom-modern` avec sa famille `--tm-*`.
+ *   SI CE PAQUET EST UN JOUR PROMOU dans vendor/open-design/design-systems/, il faudra inscrire
+ *   ces noms dans BRAND_EXTENSIONS["reset-ultra"] (packages/contracts/.../token-schema.ts:282-287 :
+ *   seule une liste nommée, ou le préfixe global `--tag-bg-`, est acceptée par le guard).
+ *   Dans ~/agence-ia/design-systems/ le guard du vendor ne scanne pas ce dossier : rien à faire
+ *   aujourd'hui.
+ *
+ * PROVENANCE — aucune valeur inventée ; chaque ligne cite sa source :
+ *   [DA3] reset-ultra-os/DA-V3-ULTRA.md — triade verrouillée owner 30/10, contrastes WCAG recalculés
+ *   [PRG] state/ROYAUME-HERMES/PROGRAMME-RESET-ULTRA-0111.md — bronze #B07B4F/#A67C52/#A96F4D (l. 21)
+ *   [PREUVE] state/da-v3/PREUVE.json — carte c1 t_4c586e5f : contrastes bronze mesurés + 4 primitives
+ *   [REF] _refs-pin-3010/REFERENCES-UTILISEES.md — l'argent traité en matière ; dqnamo ; pins
+ *   [INV] state/ROYAUME-HERMES/INVENTAIRE-0111/C-documents-memoire-design.md — mesures de palette
+ *   [SRC] reset-ultra-galaxie/src/tokens.css — valeurs typographiques/espacement/motion conservées
+ *   [DD]  reset-ultra-galaxie/DESIGN_DECISIONS.md — décisions D1..D13 conservées hors palette
+ *   [CMP] reset-ultra-galaxie/src/components.css — briques réelles conservées hors palette
+ *
+ * RÈGLES D'USAGE (détail complet dans DESIGN.md §3.4 et §9) :
+ *   - La lavande `#B79CF7` ne porte JAMAIS de texte clair : blanc/lavande = 2,1:1 mesuré. Dessus,
+ *     l'encre est l'espresso `#17100E` (8,2:1). La lavande est une LUMIÈRE, jamais une surface de
+ *     texte clair.
+ *   - L'argent est une ENCRE, jamais un fond de bouton [DA3 §2 règle ②].
+ *   - Le bronze est la marche haute de la famille marron : matière, jamais encre de lecture
+ *     (pire mesuré : #A96F4D sur --bg-2 = 4,33:1) [PREUVE].
+ *   - Un écran n'a qu'UN CTA plein, en lavande avec encre espresso [DA3 §2 règle ③].
+ *   - Aucune écriture sur une matière sans poche calme (--ru-voile-lecture) : 4,5:1 garantis,
+ *     7:1 pour les petites écritures [DA3 §2].
+ *   - Aucun dégradé entre deux teintes : uniquement des paliers de luminosité [DA3 §7].
+ * =================================================─────────────────────────── */
+
+
+:root {
+  /* ─────────────────────────────────────────────────────────────────────
+   * 0. VALEURS BRUTES DE LA MARQUE — DA v3 [DA3 §1] + bronze [PRG]
+   *    Ces hex ne sortent JAMAIS du bloc sémantique : un composant consomme
+   *    --bg / --fg / --accent, jamais un brut. (règle [DD D9] conservée)
+   *    Trois familles, et rien d'autre : MARRON le monde, LAVANDE la lumière,
+   *    ARGENT la matière [DA3 §1].
+   * ───────────────────────────────────────────────────────────────────── */
+  /* MARRON — le monde [DA3 §1] : ~60 % de la surface */
+  --ru-espresso:          #140D0B;  /* [DA3 §1] fond de page — permanent, jamais de variation horaire/système */
+  --ru-espresso-2:        #1E1512;  /* [DA3 §1] surfaces élevées (poches, cartes) */
+  --ru-espresso-3:        #281C18;  /* [DA3 §1] surfaces hautes (panneaux) */
+  --ru-prune:             #3A241E;  /* [DA3 §1] halo de scène, fonds des blocs de preuve */
+  --ru-framboise:         #3A2420;  /* [DA3 §1] variation chaude du prune */
+  /* BRONZE — marche haute de la famille MARRON [PRG ligne 21 ; PREUVE] */
+  --ru-bronze-1:          #B07B4F;  /* [PRG] bronze — [PREUVE] 5,30:1 sur --bg / 4,95:1 sur --bg-2 : matière, jamais encre de lecture */
+  --ru-bronze-2:          #A67C52;  /* [PRG] bronze — [PREUVE] 5,15:1 sur --bg / 4,80:1 sur --bg-2 : matière */
+  --ru-bronze-3:          #A96F4D;  /* [PRG] bronze — [PREUVE] 4,64:1 / 4,33:1 : matière uniquement, jamais encre */
+  /* LAVANDE — la lumière [DA3 §1] : 8–15 %, un seul aplat par écran */
+  --ru-violet:            #B79CF7;  /* [DA3 §1] accent unique — 8,34:1 sur --bg / 7,78:1 sur --bg-2 (AAA) */
+  --ru-rose:              #CDBDF5;  /* [DA3 §1] lavande lumineuse — 11,16:1 sur --bg */
+  --ru-rose-strong:       #A88BEE;  /* [DA3 §1] variante soutenue pour états actifs */
+  --ru-lilas-iris:        #CDBDF5;  /* [DA3 §1] alias de la lavande lumineuse */
+  /* ARGENT — la matière [DA3 §1] : ~30 % */
+  --ru-ink:               #F2EDE6;  /* [DA3 §2] encre de lecture — 16,51:1 sur --bg / 15,40:1 sur --bg-2 (AAA) */
+  --ru-blush:             #E9DFD2;  /* [DA3 §1] argent chaud — 14,60:1 sur --bg */
+  --ru-muted:             #B5A79B;  /* [DA3 §2] corps secondaire — 8,21:1 sur --bg / 7,65:1 sur --bg-2 (AAA) */
+  --ru-cyan-iris:         #CED2DB;  /* [DA3 §1] chrome, filets, pastilles — 12,70:1 sur --bg */
+  --ru-espresso-encre:    #17100E;  /* [DA3 §2] encre posée SUR lavande — 8,2:1 sur #B79CF7 (AAA) */
+  /* STATUTS — hors triade, fonctionnels et rares [DA3 §1 « Statuts »] */
+  --ru-green:             #57D9A3;  /* [DA3 §1] succès — 10,86:1 sur --bg / 10,13:1 sur --bg-2 */
+  --ru-amber:             #D8B98F;  /* [DA3 §1] alerte (sable chaud, famille marron) — 10,31:1 / 9,61:1 */
+  --ru-danger:            #FF6F5E;  /* [DA3 §1] destructif — 7,04:1 / 6,56:1 */
+
+  /* Alias de compatibilité — noms historiques de la DA « Blanc Cosmique » remappés sur la DA v3.
+     Ils existent UNIQUEMENT pour ne pas casser les consommateurs existants (build HyperFrames,
+     artifacts) ; un composant neuf référence les --ru-* DA v3 ci-dessus. Aucun hex n'est répété :
+     ces alias ne sont que des var() vers la triade. */
+  --ru-blanc-cosmique:      var(--ru-espresso);
+  --ru-blanc-mineral:       var(--ru-espresso-2);
+  --ru-noir-obsidienne:     var(--ru-espresso);
+  --ru-gris-meteorite:      var(--ru-muted);
+  --ru-violet-profond:      var(--ru-violet);
+  --ru-rose-intense:        var(--ru-rose);
+  --ru-jaune-solaire:       var(--ru-bronze-1);
+  --ru-bleu-atmospherique:  var(--ru-cyan-iris);
+  --ru-vert-mineral:        var(--ru-green);
+  --ru-magenta:             var(--ru-violet);
+  --ru-magenta-texte-clair: var(--ru-violet);
+  --ru-magenta-texte-sombre:var(--ru-rose);
+  --ru-nebuleuse-matiere:   var(--ru-prune);
+  --ru-encre-live:          var(--ru-espresso);
+  --ru-encre-live-2:        var(--ru-espresso-2);
+  --ru-encre-live-3:        var(--ru-espresso-3);
+  --ru-papier-live:         var(--ru-ink);
+  --ru-creux-live:          var(--ru-blush);
+  --ru-lisere-jour:         rgba(242, 237, 230, .08);
+  --ru-etoile-jour:         var(--ru-ink);
+  --ru-brume-jour:          var(--ru-blush);
+  --ru-corps-jour:          var(--ru-muted);
+
+
+  /* ─── Surface ─────────────────────────────────────────────────────────
+   * Trois paliers de la famille MARRON [DA3 §1] : le fond espresso et deux
+   * surfaces élevées. « Plus de noir, plus accentué » [PRG]. Aucun dégradé
+   * entre deux teintes : uniquement des paliers de luminosité [DA3 §7]. */
+  --bg:           var(--ru-espresso, #140D0B);     /* page — PERMANENT, jamais asservi à l'heure ni au système [DA3 §1] */
+  --surface:      var(--ru-espresso-2, #1E1512);   /* poches, cartes, panneaux [DA3 §1] */
+  --surface-warm: var(--ru-espresso-3, #281C18);   /* panneaux hauts ; B-slot : troisième palier marron [DA3 §1] */
+
+  /* ─── Foreground ────────────────────────────────────────────────────── */
+  --fg:    var(--ru-ink, #F2EDE6);       /* encre de lecture — 16,51:1 sur --bg (AAA) [DA3 §2] */
+  --fg-2:  var(--ru-blush, #E9DFD2);     /* argent chaud — 14,60:1 sur --bg (AAA) [DA3 §1] */
+  --muted: var(--ru-muted, #B5A79B);     /* corps secondaire — 8,21:1 sur --bg (AAA) [DA3 §2] */
+  --meta:  var(--ru-cyan-iris, #CED2DB); /* micro-étiquettes et méta — 12,70:1 sur --bg [DA3 §1] */
+
+  /* ─── Border ────────────────────────────────────────────────────────── */
+  --border:      rgba(242, 237, 230, .08);  /* [DA3 §3] filet 1 px — décoratif, ne porte AUCUN texte */
+  --border-soft: rgba(242, 237, 230, .06);  /* [DA3 §3] séparateur */
+
+  /* ─── Accent ──────────────────────────────────────────────────────────
+   * UN SEUL accent, la lavande [DA3 §1]. Règle dure [DA3 §2] : la lavande ne
+   * porte JAMAIS de texte clair (blanc/lavande = 2,1:1) — dessus l'encre est
+   * l'espresso #17100E (8,2:1). --accent est un slot que les composants OD
+   * génériques peignent EN COULEUR DE TEXTE (lien, badge, onglet actif) :
+   * sur le fond espresso, la lavande tient 8,34:1 (AAA) — c'est le bon binding.
+   * DEUX DÉFENSES ÉCRITES EN DUR DANS DESIGN.md §10 :
+   *   1) un aplat d'accent (--accent en background) n'est JAMAIS un CTA : le CTA
+   *      est lavande pleine avec encre espresso -> --ru-cta-* [DA3 §2] ;
+   *   2) la matière lumineuse (halo, trajectoire, point actif de la balise,
+   *      ::selection) utilise --ru-violet, jamais --accent. */
+  --accent:        var(--ru-violet, #B79CF7);        /* accent texte sur le fond — 8,34:1 sur --bg, 7,78:1 sur --bg-2 [DA3 §2] */
+  --accent-on:     var(--ru-espresso-encre, #17100E);/* texte posé sur un aplat --accent : 8,2:1 sur lavande [DA3 §2] */
+  --accent-hover:  var(--ru-rose-strong, #A88BEE);   /* [DA3 §1] variante soutenue pour le survol */
+  --accent-active: var(--ru-rose, #CDBDF5);          /* [DA3 §1] lavande lumineuse à l'état actif */
+
+  /* ─── Sémantique (A2) — états fonctionnels, hors triade [DA3 §1 « Statuts »]
+   * La DA v3 déclare trois statuts hors triade, rares et fonctionnels. Ils
+   * passent AA en texte (contrairement aux anciens slots) : vert 10,86:1,
+   * ambre 10,31:1, destructif 7,04:1 sur --bg [DA3 §2 ; PREUVE].
+   * Un libellé sémantique peut donc s'écrire dans la couleur de statut. */
+  --success: var(--ru-green, #57D9A3);   /* [DA3 §1] succès — 10,86:1 sur --bg : texte autorisé */
+  --warn:    var(--ru-amber, #D8B98F);   /* [DA3 §1] alerte — 10,31:1 : texte autorisé */
+  --danger:  var(--ru-danger, #FF6F5E);  /* [DA3 §1] destructif — 7,04:1 : texte autorisé */
+
+  /* ─── Typographie ─────────────────────────────────────────────────────
+   * [DS] §Typographie : « Display actuel (titres noirs obsidienne), mono pour
+   * les micro-étiquettes (majuscules, letterspacing), corps gris météorite. »
+   * Les woff2 (bric400 / bric800 / departure) vivent dans
+   * reset-ultra-galaxie/assets/fonts/ et NE SONT PAS embarqués ici : les
+   * fallbacks système sont donc obligatoires. Jamais de base64 inline :
+   * « bloque le cache partagé » [CP] §3. */
+  --font-display: "Bricolage", "Bricolage Grotesque", "Helvetica Neue", system-ui, sans-serif;  /* [SRC:89] --police-display ; poids 400 et 800 [SRC:225-228] */
+  --font-body:    var(--font-display);                /* [SRC:238] le body consomme la police display : une seule voix, pas de tierce */
+  --font-mono:    "Departure", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; /* [SRC:90] --police-mono ; étiquettes majuscules espacées */
+
+  /* Échelle typographique — valeurs verbatim [SRC] §11 TYPOGRAPHIE.
+   * mobile-first réel : les tailles sont AUGMENTÉES sur mobile, jamais réduites
+   * (« le voyage narratif doit rester lisible » [CP] §1). */
+  --text-xs:   0.6rem;    /* [SRC] --taille-mono-petit .6rem — ls .2em — DÉCORATIF UNIQUEMENT, « jamais porteur de sens seul » [SRC:98] */
+  --text-sm:   0.66rem;   /* [SRC] --taille-mono .66rem — micro-étiquette mono uppercase, ls .14em */
+  --text-base: clamp(1rem, 1.5vw, 1.16rem);   /* [SRC] --taille-corps ; lh 1.62 ; max 66ch */
+  --text-lg:   clamp(1.2rem, 2.4vw, 1.62rem); /* [SRC] --taille-h3 ; lh 1.13 ; ls -.015em */
+  --text-xl:   clamp(1.85rem, 5vw, 3.7rem);   /* [SRC] --taille-h2 ; lh 1.05 ; ls -.02em ; max-width 18ch ; 800 */
+  --text-2xl:  clamp(1.85rem, 5vw, 3.7rem);   /* alias h2 : la marque n’a pas de palier entre h2 et h1 */
+  --text-3xl:  clamp(2.2rem, 6.4vw, 4.9rem);  /* [SRC] --taille-h1 ; lh 1.02 ; ls -.024em ; max-width 16ch ; 800 */
+  --text-4xl:  clamp(2.2rem, 6.4vw, 4.9rem);  /* plafond : le display de la marque s’arrête à 4.9rem */
+
+  --leading-body:     1.62;        /* [SRC] --lh-corps */
+  --leading-tight:    1.02;        /* [SRC] --lh-display (h1) ; h2 = 1.05 ; h3 = 1.13 */
+  --tracking-display: -0.024em;    /* [SRC] --ls-display ; h2 = -.02em ; h3 = -.015em ; text-wrap:balance [SRC:244] */
+
+  /* Échelle d’espacement unique de la marque — [SRC:53] « 5. ESPACEMENTS
+   * Les 8 paliers source 4/8/14/22/36/58/94/152 sont liés aux 8 slots A2 par
+   * ordre croissant : la marque SAUTE les paliers 12/16/20/24/32/48 du défaut
+   * OD — attention cross-marque, --space-12 = 152px est 3,2× le défaut OD (48px). */
+  --ru-e-1: 4px;   --ru-e-2: 8px;   --ru-e-3: 14px;  --ru-e-4: 22px;
+  --ru-e-5: 36px;  --ru-e-6: 58px;  --ru-e-7: 94px;  --ru-e-8: 152px;
+  --space-1:  var(--ru-e-1);   /* 4px  (défaut OD 4px — identique) */
+  --space-2:  var(--ru-e-2);   /* 8px  (défaut OD 8px — identique) */
+  --space-3:  var(--ru-e-3);   /* 14px (défaut OD 12px — rébindé, [SRC:53-55] « échelle unique ») */
+  --space-4:  var(--ru-e-4);   /* 22px (défaut OD 16px — rébindé) */
+  --space-5:  var(--ru-e-5);   /* 36px (défaut OD 20px — rébindé) */
+  --space-6:  var(--ru-e-6);   /* 58px (défaut OD 24px — rébindé) */
+  --space-8:  var(--ru-e-7);   /* 94px (défaut OD 32px — rébindé) */
+  --space-12: var(--ru-e-8);   /* 152px (défaut OD 48px — rébindé) */
+
+  /* Rythme de section — A1-structure. Le DS ne fixe pas de padding de section
+   * explicite (les actes sont dimensionnés en svh, [M11] « hauteurs d’actes
+   * ×11 ») : ces trois valeurs REPRENNENT les paliers 152/94/58 de l’échelle
+   * source [SRC:54-55]. À re-mesurer si un acte svh impose autre chose. */
+  --section-y-desktop: var(--ru-e-8);   /* 152px — le blanc EST la respiration [DS] */
+  --section-y-tablet:  var(--ru-e-7);   /* 94px  — mobile-first : on ne comprime pas le récit [CP] §1 */
+  --section-y-phone:   var(--ru-e-6);   /* 58px  — jamais sous ce plancher */
+
+  /* Rayons — [SRC] §6 : « 18px = plafond dur (doctrine) » */
+  --radius-sm:   8px;                     /* [SRC:61] --r-s : boutons, champs, chips */
+  --radius-md:   14px;                    /* [SRC:61] --r-m : cartes, panneaux */
+  --radius-lg:   18px;                    /* [SRC:61] --r-l : PLAFOND DUR — aucun conteneur plus arrondi */
+  --radius-pill: 999px;                   /* [SRC:62] --r-pill : CTA unique, badges */
+
+  /* Élévation — [DS] règle 3 : « La profondeur vient des silhouettes sombres
+   * sur blanc (planètes = encre), PAS des ombres portées UI. » Source de
+   * lumière : haut gauche [SRC:64]. Deux ombres, pas une troisième. */
+  --elev-flat:   none;                    /* [DS:23] verbatim : « La profondeur vient des silhouettes sombres sur blanc (planètes = encre), pas des ombres portées UI. » */
+  --elev-ring:   0 0 0 1px var(--border);
+  --elev-raised: 0 2px 10px rgba(0, 0, 0, .10);   /* [SRC:65] --ombre-1, verbatim */
+  --ru-ombre-2:  0 6px 22px rgba(0, 0, 0, .16);   /* [SRC:66] --ombre-2 : survol d’une carte de preuve uniquement */
+  --ru-glow-signal: 0 0 30px rgba(183, 156, 247, .34); /* [DA3 §1] halo de la lumière-signal — jamais une UI */
+
+  /* Focus — l’implémentation réelle pose une outline, pas un halo :
+   *   :focus-visible{outline:2px solid var(--focus);outline-offset:4px} [SRC:249]
+   * L’anneau de focus est la lavande (#B79CF7, 8,34:1 sur --bg) [DA3 §2].
+   * Reproduire outline+offset pour un rendu identique à la prod. */
+  --ru-focus:     var(--ru-violet, #B79CF7);
+  --focus-ring:   0 0 0 2px var(--ru-focus);
+
+  /* Mouvement — [SRC] §10 MOUVEMENT (verbatim). Une seule courbe, trois durées.
+   * [DD D1] 120 Ko / 2,47 ms-image mesurés ; [DD D2] un seul contexte GL. */
+  --motion-fast:   0.3s;   /* [SRC] --t-micro : hover, focus, états */
+  --motion-base:   0.7s;   /* [SRC] --t-entree : révélation d’un élément */
+  --ease-standard: cubic-bezier(.22, 1, .36, 1);  /* [SRC:82] --ease-signature, verbatim : « départ franc, arrivée feutrée. Unique. » */
+  --ru-motion-scene: 0.9s; /* [SRC] --t-scene : bascule d’acte, membrane */
+
+  /* Layout — [SRC] §5 et §12 */
+  --container-max: 1180px;                     /* [SRC:222] --colonne-page « largeur de colonne réelle » */
+  --ru-gouttiere: clamp(20px, 3.4vw, 44px);    /* [SRC:56] LA valeur à utiliser en page (marge latérale de page) */
+  --container-gutter-desktop: 44px;            /* [SRC:56] borne haute du clamp « marge latérale de page », portée à 1294px+ */
+  --container-gutter-tablet:  26px;            /* 3.4vw à 768px, calculé depuis le clamp source [SRC:56] */
+  --container-gutter-phone:   20px;            /* [SRC:56] borne basse du clamp (20px, 3.4vw, 44px) */
+  --ru-bloc-max: 1000px;                       /* [CMP:86] .bloc max-width — colonne de récit */
+
+  /* ─────────────────────────────────────────────────────────────────────
+   * 1. POCHES DE LECTURE & OPACITÉS FONCTIONNELLES — C-extensions --ru-*
+   *    [DS] règle 2, verbatim : « Poche calme obligatoire sous chaque bloc de
+   *    texte : zone de fond à faible fréquence (brume, vide, matière éteinte)
+   *    garantissant 4,5:1 (7:1 petites écritures). Le liner text-shadow ne
+   *    suffit pas seul sur matière chargée — la composition protège d'abord
+   *    (leçon : réassurance hero sur planète sombre = illisible). »
+   * ───────────────────────────────────────────────────────────────────── */
+  --ru-op-grain: .05;             /* [SRC:40] pellicule : « jamais plus, sinon rendu sale » */
+  --ru-op-nebuleuse-lecture: .10; /* [SRC:41] PLAFOND de la matière derrière une zone de texte */
+  --ru-op-halo: .22;              /* [SRC:42] */
+  --ru-op-voile-coeur: .94;       /* [SRC:43] centre du panneau de lecture (poche calme : .94, DA v3 sombre [DA3 §2]) */
+  --ru-voile-c: 20, 13, 11;    /* composante RGB du voile = espresso #140D0B [DA3 §1] */
+  --ru-voile-lecture: radial-gradient(closest-side,
+      rgba(20, 13, 11, .97), rgba(20, 13, 11, .90) 46%,
+      rgba(20, 13, 11, .55) 70%, transparent 88%);   /* voile de poche calme sur le monde espresso [DA3 §2] */
+  --ru-degrade-transition-claire: linear-gradient(var(--ru-encre-live), var(--ru-papier-live)); /* [SRC:50] */
+  --ru-degrade-scroll-cue: linear-gradient(var(--ru-violet), transparent);                     /* [SRC:51] seul usage permanent de la lavande brute : LA LUMIÈRE, jamais du texte */
+  --ru-brume: var(--ru-brume-jour, #D9C7E4);      /* argent chaud de matière, jamais informatif [DA3 §1] */
+
+  /* Colonnes de lecture dures — [SRC:57-58], [CMP:106] */
+  --ru-colonne-lecture: 66ch;    /* [SRC:57] « corps de texte, jamais plus large » */
+  --ru-colonne-serree:  46ch;    /* [SRC:58] texte de soutien sous un titre, micro-copie de réassurance */
+  --ru-colonne-citation: 38ch;   /* [CMP:106] blockquote d'un témoignage */
+  --ru-max-titre-1: 16ch;        /* [SRC:245] max-width du h1 */
+  --ru-max-titre-2: 18ch;        /* [SRC:246] max-width du h2 */
+  --ru-taille-petit: .88rem;     /* [SRC:96] « plancher absolu du texte porteur de sens » */
+
+  /* z-index fermés — [SRC:72-79], verbatim : « échelle fermée, aucune autre
+   * valeur autorisée » */
+  /* Échelle Z fermée — [SRC:73-79], verbatim : --z-fond 0 « canvas espace », --z-matiere 1
+   * « secours CSS, dégradés », --z-contenu 2 « scènes, sections », --z-grain 3
+   * « pellicule au-dessus du contenu visuel », --z-hud 4 « télémétrie, progression »,
+   * --z-nav 5, --z-controle 6 « contrôle animations, éléments souverains ».
+   * Aucune valeur hors 0..6 : un z-index inventé casse le voile et la poche calme. */
+  --ru-z-canvas: 0;      /* [SRC:73] --z-fond : toile espace (fixe, plein écran) */
+  --ru-z-matiere: 1;     /* [SRC:74] --z-matiere : matière + repli de secours CSS */
+  --ru-z-scene: 2;       /* [SRC:75] --z-contenu : scènes = sections de texte */
+  --ru-z-grain: 3;       /* [SRC:76] --z-grain : voile de texture, purement décoratif */
+  --ru-z-hud: 4;         /* [SRC:77] --z-hud : balises de progression, indices */
+  --ru-z-nav: 5;         /* [SRC:78] --z-nav : barre de navigation — inexistante avant M11 [DS] */
+  --ru-z-souverain: 6;   /* [SRC:79] --z-controle : contrôles d'accessibilité, au-dessus de tout */
+
+  /* Paliers de scroll & moteur — règles [DD D2]/[DD D3] et mesures [QL] */
+  --ru-derive-max: .2;         /* [SRC:86] « plafond de toute animation d'ambiance » (Hz) */
+  --ru-moteur-lissage: 75ms;   /* [QL] 23/07 — constante du scroll lissé : la matière joue APRÈS le geste, le texte reste sur le scroll brut */
+  --ru-palier-idle: 420ms;     /* [QL:299] verbatim : « ScrollStepController : paliers magnétiques (idle 420 ms, …) » — détail SCROLL_STEP_AUDIT.md */
+  --ru-palier-attraction: .28; /* [QL:299] verbatim : « attraction < 28 % d'acte vers ps=.5, annulation instantanée wheel/touch/clavier, jamais de verrou, inactif en réduit » */
+  --ru-palier-garde: 700ms;    /* [MTS:329] verbatim : « on refuse le snap pendant ~700 ms après touchend pour ne jamais se battre contre elle » */
+  --ru-fenetre-morph: .28;     /* [QL:258] jalon v1.0-rc, verbatim : « DOUBLE RENDU crossfadé … fenêtre » 20 % -> 28 % de l'acte ; [MTS:97] « glissement LONG vers la suivante (28 % de l'acte, morphing graduel) » */
+  --ru-presence-revelation: .2;/* [DD D3] — moteur de présence : révélation 20 % / plateau 60 % / sortie 20 % */
+  --ru-presence-plateau: .6;
+  --ru-presence-sortie: .2;
+
+  /* Intro (spec [IN] ; cf. DESIGN.md §0 divergence 4 — le jalon 21/07 la supprime) */
+  --ru-intro-min: 900ms;      /* [IN] durée totale 900-1800 ms */
+  --ru-intro-max: 1800ms;
+  --ru-intro-reduit: 250ms;   /* [IN] prefers-reduced-motion ou mode Calme = fondu simple 250 ms */
+
+  /* CTA — « CTA en lavande pleine, encre espresso » [DA3 §2] */
+  --ru-cta-fond:        var(--ru-violet, #B79CF7);        /* [DA3 §2] CTA plein en lavande — un seul par écran */
+  --ru-cta-texte:       var(--ru-espresso-encre, #17100E);/* [DA3 §2] encre espresso sur lavande — 8,2:1 (AAA) */
+  --ru-cta-fond-hover:  var(--ru-rose-strong, #A88BEE);   /* [DA3 §1] survol : lavande soutenue */
+  --ru-cta-texte-hover: var(--ru-espresso-encre, #17100E);/* [DA3 §2] l'encre ne change pas au survol */
+  --ru-cta-taille: .76rem;    /* [CMP:40] mono uppercase, letter-spacing .13em, padding 1.12rem 2.1rem, radius pill */
+
+  /* ─────────────────────────────────────────────────────────────────────
+   * 2. LES TROIS FAMILLES (DA v3) — slots de compatibilité --ru-monde-*
+   *    [DA3 §1] « Les trois familles, et rien d'autre » : MARRON le monde,
+   *    LAVANDE la lumière, ARGENT la matière. Les 11 mondes de l'ancienne DA
+   *    « Blanc Cosmique » ne sont plus déclarés ; leurs slots restent pour ne
+   *    pas casser les consommateurs, remappés sur la triade — jamais un hex
+   *    hors triade. Un monde = UN palier de la famille, pas une couleur nouvelle.
+   * ───────────────────────────────────────────────────────────────────── */
+  --ru-monde-1-bruit:        var(--ru-espresso);   /* M1 le monde — fond / silhouette [DA3 §1] */
+  --ru-monde-1-matiere:      var(--ru-prune);      /* M1 matière de scène [DA3 §1] */
+  --ru-monde-1-signal:       var(--ru-violet);     /* M1 signal — la lumière, jamais en texte clair [DA3 §2] */
+  --ru-monde-2-fond:         var(--ru-espresso-2); /* M2 surfaces élevées [DA3 §1] */
+  --ru-monde-2-veines:       var(--ru-rose);       /* M2 veines lavande lumineuse [DA3 §1] */
+  --ru-monde-2-fracture:     var(--ru-violet);     /* M2 fracture lavande [DA3 §1] */
+  --ru-monde-3-clarte:       var(--ru-blush);      /* M3 argent chaud — calme [DA3 §1] */
+  --ru-monde-4-prisme:       var(--ru-violet);     /* M4 prisme lavande [DA3 §1] */
+  --ru-monde-4-matiere:      var(--ru-espresso);   /* M4 matière sombre [DA3 §1] */
+  --ru-monde-5-selection:    var(--ru-violet);     /* M5 sélection lavande [DA3 §1] */
+  --ru-monde-6-marge:        var(--ru-bronze-1);   /* M6 marge — bronze, marche haute de la famille marron [PRG] */
+  --ru-monde-7-temps:        var(--ru-cyan-iris);  /* M7 temps — chrome argent [DA3 §1] */
+  --ru-monde-8-satisfaction: var(--ru-green);      /* M8 satisfaction — statut fonctionnel [DA3 §1] */
+  --ru-monde-9-surface:      var(--ru-espresso-2); /* M9 support éditorial [DA3 §1] */
+  --ru-monde-10-systeme:     var(--ru-espresso);   /* M10 système — fond [DA3 §1] */
+  --ru-monde-11-decision:    var(--ru-espresso);   /* M11 décision — fond [DA3 §1] */
+  --ru-monde-11-fond:        var(--ru-espresso);   /* M11 fond — un seul CTA plein en lavande [DA3 §2] */
+
+  /* Rappel des confins — aucun de ces slots ne porte de texte :
+   *   bronze-1/2/3 = matière (famille marron, marche haute) [PRG ; PREUVE]
+   *   violet / rose / rose-strong = lumière (famille lavande) — texte dessus = espresso-encre
+   *   ink / blush / muted / cyan-iris = matière (famille argent)
+   * Les ambiances nuit / aube / crépuscule de l'ancien [SRC:110-185] sont HORS DA v3 :
+   * la DA v3 verrouille UN seul monde (espresso) et des paliers de luminosité, jamais un
+   * dégradé entre deux teintes [DA3 §7]. */
+}
+
+/* ═══════════════════════════════════════════════════════════════════════
+ * RÈGLES OBLIGATOIRES HORS :root — à copier AVEC le bloc ci-dessus dans
+ * toute composition (HyperFrames : sous le :root, dans le <style>). Elles
+ * portent trois acquis du chantier, pas du décor.
+ * ═══════════════════════════════════════════════════════════════════════ */
+
+/* [DD D11], verbatim : « règle `[data-scene]{color:var(--texte-corps)}` — un
+ * seul jeu de composants pour les deux mondes (sombre/clair). Piège attrapé au
+ * spécimen : `color` se calcule sur `body`, redéclarer un token dans un
+ * sous-arbre ne suffit pas. » `--muted` est le corps de texte de la marque. */
+[data-scene] { color: var(--muted); }
+[data-scene] h1, [data-scene] h2, [data-scene] h3 { color: var(--fg); }
+
+/* [SRC:252-257], verbatim : « Mode réduit : décidé par le système OU par le
+ * bouton utilisateur (html.mouvement-reduit). Tout composant animé DOIT avoir
+ * sa règle ici ou dans son propre bloc. » Le mode Calme de [BP] ajoute
+ * « zéro caméra, fondus » : durées à 0, plafond d'ambiance à 0. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0s; --motion-base: 0s; --ru-motion-scene: 0s; --ru-derive-max: 0; }
+}
+/* html.mouvement-reduit = le hook RÉEL du build ([SRC:257]) : la classe était
+ * posée par le bouton utilisateur quand il existait ; [data-mode=calme] est une
+ * INTERFACE PROPRE À CE PAQUET (aucune occurrence de data-mode dans src/ — la
+ * live ne connaît que prefers-reduced-motion et le hook QA ?calme=1,
+ * [QL:299] + [MTS:184-185]). Les deux sélecteurs gèlent les durées. */
+html.mouvement-reduit, [data-mode=calme] {
+  --motion-fast: 0s; --motion-base: 0s; --ru-motion-scene: 0s; --ru-derive-max: 0;
+}
+
+/* Poche calme : la zone de repos du build ([CMP:71-75]). À poser derrière
+ * TOUT texte sur matière ([DS] règle 2). */
+.ru-panneau {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(1240px, 164vw); height: min(700px, 96vh);
+  pointer-events: none; background: var(--ru-voile-lecture);
+}
+
+/* Focus visible : l'anneau réel de la marque ([SRC:249] + [SRC:170]). */
+:focus-visible { outline: 2px solid var(--ru-focus); outline-offset: 4px; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+ * COUCHE DA v3 — ADDITIVE. Rien ci-dessus n'est modifié.
+ *
+ * Pourquoi : la couche couleur a été fondée par la carte c1 (t_4c586e5f,
+ * commit afe1a99a2, PREUVE.json rc 0) ; la géométrie, l'échelle typographique
+ * et la courbe de mouvement de DA-V3-ULTRA.md n'étaient, elles, présentes dans
+ * aucune token-list. Ces alias les exposent SANS toucher l'échelle historique
+ * (8/14/18 px, rem) que des compositions existantes consomment encore.
+ *
+ * Règle : une NOUVELLE composition appelle --da3-*. Une composition existante
+ * garde ses jetons et migre sur preuve visuelle. Source : reset-ultra-os/
+ * DA-V3-ULTRA.md §3 (géométrie), §4 (typographie), §5 (mouvement) ; ratios
+ * re-mesurés le 01/11/2026 (formule WCAG 2.1) — voir DESIGN.md §0.
+ * ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Rayons et hauteurs — DA3 §3 */
+  --da3-rayon-carte: 20px;
+  --da3-rayon-tuile: 16px;
+  --da3-rayon-champ: 12px;
+  --da3-rayon-bouton: 999px;
+  --da3-bouton-h: 52px;
+  --da3-bouton-h-mobile: 56px;
+  --da3-pastille: 50%;
+
+  /* Filets et profondeur — une seule ombre, deux filets */
+  --da3-filet: rgba(242, 237, 230, .08);
+  --da3-lisere: rgba(242, 237, 230, .16);
+  --da3-separateur: rgba(242, 237, 230, .06);
+  --da3-ombre: 0 24px 48px -24px rgba(0, 0, 0, .65);
+  --da3-grain-opacite: .035;
+
+  /* Matière d'une carte — la lumière vient du haut, jamais d'un bord */
+  --da3-matiere-carte: linear-gradient(180deg, rgba(242, 237, 230, .045), rgba(242, 237, 230, .012));
+
+  /* Échelle typographique en px — DA3 §4. Plancher de lecture : 14px. */
+  --da3-fs-hero: clamp(40px, 6vw, 72px);
+  --da3-fs-page: clamp(28px, 1.2vw + 24px, 32px);
+  --da3-fs-carte: 18px;
+  --da3-fs-corps: 16px;
+  --da3-fs-secondaire: 15px;
+  --da3-fs-micro: 12px;
+  --da3-plancher-lecture: 14px;
+
+  /* Mouvement — une courbe, trois durées. DA3 §5 */
+  --ease-maison: cubic-bezier(.22, 1, .36, 1);
+  --da3-duree-etat: 160ms;
+  --da3-duree-transition: 320ms;
+  --da3-duree-gain: 600ms;
+  --da3-gain-echelle: 1.04;
+
+  /* Parts de surface — DA3 §2 (garde-fous de composition, pas des couleurs) */
+  --da3-part-marron: 60%;
+  --da3-part-lavande-max: 15%;
+  --da3-part-argent: 30%;
+
+  /* Raccourci lisible : l'encre autorisée sur un aplat lavande */
+  --da3-encre-sur-lavande: var(--ru-espresso-encre);
+}
+
+/* Le mouvement réduit coupe AUSSI la couche v3 (loi de la maison : le
+ * mouvement se coupe, l'information reste). */
+@media (prefers-reduced-motion: reduce) {
+  :root { --da3-duree-etat: 0ms; --da3-duree-transition: 0ms; --da3-duree-gain: 0ms; }
+}
+html.mouvement-reduit, [data-mode=calme] {
+  --da3-duree-etat: 0ms; --da3-duree-transition: 0ms; --da3-duree-gain: 0ms;
+}
